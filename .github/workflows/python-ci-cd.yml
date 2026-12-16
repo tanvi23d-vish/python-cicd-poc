@@ -1,0 +1,52 @@
+name: Python CI CD POC
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Package Application
+        run: |
+          mkdir package
+          cp PythonWebApp/* package/
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-app
+          path: package/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: DEV
+
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: python-app
+          path: deployment/
+
+      - name: Simulate Deployment
+        run: |
+          echo "Deploying Python application to DEV..."
+          ls deployment/
+          echo "Deployment simulation completed!"
