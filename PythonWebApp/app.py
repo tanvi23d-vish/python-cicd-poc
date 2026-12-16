@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Welcome to Python CI/CD POC"
+    return "Welcome to Python CI/CD POC - version2"
 
 @app.route("/health")
 def health():
