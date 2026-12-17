@@ -21,9 +21,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Simulate Pipeline Failure
-        run: exit 1
+ # DEMO: Uncomment below to simulate pipeline failure
+      #- name: Simulate Pipeline Failure
+      #  run: exit 1
 
       - name: Package Application
         run: |
