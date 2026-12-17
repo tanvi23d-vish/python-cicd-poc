@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      # Uncomment these two lines to simulate failure
+      # Uncomment these two lines to simulate failuree
        - name: Simulate Pipeline Failure
          run: exit 1
 
