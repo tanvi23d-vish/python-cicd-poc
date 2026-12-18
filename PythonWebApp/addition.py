@@ -23,7 +23,7 @@ def addition():
             error = "Error: Please enter valid numbers."
 
     return f"""
-    <h2>Python Addition Calculator-Updated Verrsion1</h2>
+    <h2>Python Addition Calculator-Updated Verrsion2</h2>
 
     <form method="POST">
 
